@@ -201,7 +201,25 @@ Route::prefix('mal-sehat')->name('mal-sehat.')->group(function () {
     // Promkes
     Route::prefix('promkes')->name('promkes.')->group(function () {
         Route::inertia('/', 'MalSehat/Promkes/Index')->name('index');
-        Route::inertia('kesehatanpeduliremaja', 'MalSehat/Promkes/KesehatanPeduliRemaja')->name('kesehatanpeduliremaja');
+
+        Route::get('kesehatanpeduliremaja', [\App\Http\Controllers\MalSehat\PromkesController::class, 'kesehatanPeduliRemaja'])
+            ->name('kesehatanpeduliremaja');
+
+        Route::get('kesehatanpeduliremaja/pelayanan/{no_mr}', [\App\Http\Controllers\MalSehat\PromkesController::class, 'pelayanan'])
+            ->name('kesehatanpeduliremaja.pelayanan')
+            ->middleware('web');
+            
+        // ✅ route untuk diagnosa
+        Route::get('diagnosa/list', [\App\Http\Controllers\MalSehat\PromkesController::class, 'getDiagnosa'])
+            ->name('diagnosa.list');
+        
+        // ✅ route untuk tindakan
+        Route::get('tindakan/list', [\App\Http\Controllers\MalSehat\PromkesController::class, 'getTindakan'])
+            ->name('tindakan.list');
+            
+        // ✅ route baru untuk halaman Surat Keterangan
+        Route::inertia('surat-keterangan', 'MalSehat/Promkes/SuratKeterangan')
+            ->name('suratketerangan');
     });
 
     // Lain-lain
